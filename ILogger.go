@@ -4,7 +4,11 @@
 
 package logging
 
-import "github.com/go-netcore/core/logging"
+import (
+	"time"
+
+	"github.com/go-netcore/core/logging"
+)
 
 const (
 	INFORMATION logging.LogLevel = logging.INFORMATION
@@ -15,4 +19,18 @@ const (
 
 type ILogger[T any] interface {
 	logging.ILogger
+}
+
+// IAsyncLogger extends ILogger with lifecycle operations for the asynchronous
+// writer used by GenericLogger.
+type IAsyncLogger[T any] interface {
+	ILogger[T]
+	// Flush waits until records enqueued before the call reach the destination.
+	Flush(timeout time.Duration) error
+	// Close stops accepting records and drains the queue.
+	Close() error
+	// CloseWithTimeout stops accepting records and waits up to timeout.
+	CloseWithTimeout(timeout time.Duration) error
+	// LastError returns destination and enqueue errors, joined when both exist.
+	LastError() error
 }

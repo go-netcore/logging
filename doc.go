@@ -6,13 +6,16 @@
 //
 // GenericLogger[T] embeds the default logger from
 // github.com/go-netcore/core/logging and prefixes every record with the full
-// name of T. It is a synchronous, writer-based logger; it does not provide file
-// rotation, asynchronous queues, structured fields, sampling, or remote sinks.
+// name of T. By default, the configured writer is wrapped in an internal
+// asynchronous writer. Formatting and timestamp generation remain on the caller
+// goroutine; destination writer I/O and serialization run on one background
+// worker. The logger does not provide file rotation, structured fields,
+// sampling, or remote sinks.
 //
 // # Requirements
 //
-// Go 1.21 or later, github.com/go-netcore/core v1.0.2 or a compatible version,
-// and github.com/go-netcore/ginject v1.0.1 or a compatible version are required.
+// Go 1.21 or later, github.com/go-netcore/core v1.0.4 or a compatible version,
+// and github.com/go-netcore/ginject v1.0.2 or a compatible version are required.
 //
 // # Usage
 //
@@ -26,10 +29,12 @@
 //	logger := core.New[*logging.GenericLogger[Service]]()
 //	logger.CtorOptions(options)
 //	logger.Information("service started")
+//	logger.Flush(time.Second)
 //
 // Information, Warning, Debug, and Error are convenience methods for Log.
 // Log checks the configured level before formatting or evaluating arguments, so
 // disabled records do not invoke fmt.Stringer or other expensive expressions.
+// Unknown levels panic consistently across IsEnabled and all write methods.
 //
 // # Configuration
 //
@@ -40,15 +45,21 @@
 // parameterless constructor before CtorOptions. Configuration must not race with
 // logging. Configure once, then share the logger.
 //
+// The default asynchronous queue holds 8192 records and 16 MiB of payload. When
+// full, it drops the newest record instead of blocking the caller. Call Flush
+// before reading the destination in tests or before a controlled shutdown. Call
+// Close or CloseWithTimeout to stop the worker after the final record.
+//
 // # Errors and concurrency
 //
 // Write failures do not propagate through business calls. Use LastError to read
-// the most recent write error. Concurrent writes are synchronized, but the
-// logger must not be copied after first use, and configuration is immutable once
-// logging begins.
+// destination and enqueue errors; when both exist they are joined so neither is
+// hidden. Concurrent writes are synchronized, but the logger must not be copied
+// after first use, and configuration is immutable once logging begins.
 //
 // # Core Objects
 //
 //	ILogger[T]
+//	IAsyncLogger[T]
 //	GenericLogger[T]
 package logging
