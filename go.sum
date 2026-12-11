@@ -1,4 +1,4 @@
 github.com/go-netcore/core v1.0.4 h1:M6tAGtA1RywzXdimtrZex6bYr0u64l4U0OaY3kQSoxU=
 github.com/go-netcore/core v1.0.4/go.mod h1:3Eb7PeSKTPJ3LRe/Zt//QQ6cVlZ8qqj+xfc6SadppdE=
-github.com/go-netcore/ginject v1.0.2 h1:SaZsDzSK8m1mBNLgjvDVs7eGzqXADayDL9aBa2d3SVI=
-github.com/go-netcore/ginject v1.0.2/go.mod h1:jBI4Ek9hW8kLr12MvoGsowR7NAjyvUFGu1ph8YvdBXQ=
+github.com/go-netcore/ginject v1.0.3 h1:5FBFp5UAaeEC8ZiEfiRRVrlECYfQ5+lTkN8qTF+WRL8=
+github.com/go-netcore/ginject v1.0.3/go.mod h1:KuCQ7Hfkkkaz+cWkzbArYYD/fnpelEwrkpshdp80Zzs=

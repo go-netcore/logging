@@ -17,7 +17,7 @@
 
 - Go 1.21 或更高版本。
 - `github.com/go-netcore/core v1.0.4` 或兼容版本。
-- `github.com/go-netcore/ginject v1.0.2` 或兼容版本；仅在依赖注入路径中需要。
+- `github.com/go-netcore/ginject v1.0.3` 或兼容版本；仅在依赖注入路径中需要。
 
 ## 安装
 
